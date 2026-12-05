@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Albert review radar · concept by Dhruv Paleja</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002af0;--blue2:#1548c0;--sky:#e5e9ff;--ink:#000;--ink2:#222628;--mut:#68686e;--line:#ececf1;--red:#e0342b;--redbg:#fff1f0;--green:#0c8a4f;--greenbg:#ecf8f1}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink2);background:#fff;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;height:60px;font-size:13px;color:var(--mut)}
+.pill{display:inline-block;background:var(--sky);color:var(--blue2);border-radius:999px;padding:4px 12px;font-weight:600;font-size:12px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:50px;line-height:1.08;letter-spacing:-.8px;color:#000;margin:28px 0 14px;max-width:960px}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{font-size:19px;color:var(--mut);max-width:800px;margin:0 0 32px}
+.ba{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.lab.r{color:var(--red)}.lab.g{color:var(--blue)}
+.store{display:flex;gap:16px;align-items:center}
+.icon{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#002af0,#4a7aff);display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-size:36px;font-weight:600}
+.big{font-size:56px;font-weight:700;color:#000;line-height:1}
+.stars{color:#ffb400;font-size:22px;letter-spacing:2px}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.split{display:flex;height:42px;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.split div{display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.bars{margin-top:18px}
+.bar{display:grid;grid-template-columns:190px 1fr 44px;align-items:center;gap:10px;margin:7px 0;font-size:14px;cursor:pointer}
+.bar .t{height:12px;border-radius:999px;background:var(--sky);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--red);border-radius:999px}
+.bar b{text-align:right;font-weight:600;color:#000}
+.bar.on span{font-weight:700;color:var(--blue)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:32px;color:#000;margin:56px 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:780px}
+.weeks{display:flex;gap:10px;align-items:flex-end;height:180px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wk{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative}
+.wk .n{background:var(--red);border-radius:6px 6px 0 0}.wk .p{background:var(--blue);border-radius:0 0 6px 6px;opacity:.85}
+.wkl{display:flex;gap:10px}.wkl div{flex:1;text-align:center;font-size:12px;color:var(--mut);padding-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink2)}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-height:620px;overflow:auto;padding-right:4px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.q .h{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-bottom:6px}
+.q .h .s{color:#ffb400;letter-spacing:1px}
+.q b{display:block;color:#000;margin-bottom:4px}
+.q .tg{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.q .tg span{font-size:11px;background:var(--redbg);color:var(--red);border-radius:999px;padding:2px 8px}
+.q.pos .tg span{background:var(--greenbg);color:var(--green)}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.phone{border:10px solid #111;border-radius:38px;max-width:340px;margin:0 auto;background:#f6f7fb;overflow:hidden}
+.phone .bar0{background:#fff;padding:14px 18px;font-weight:600;color:#000;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.phone .dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#002af0,#4a7aff)}
+.chat{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;min-height:430px}
+.me,.ge{max-width:85%;padding:10px 12px;border-radius:16px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.ge{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.ge .row{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.btns span{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.btns .k{background:#000;color:#fff}.btns .o{border:1px solid var(--line);color:#000;background:#fff}
+ol.why{padding-left:20px;margin:0}ol.why li{margin:0 0 12px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.how div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.how b{display:block;color:#000;margin-bottom:4px}
+.me2{background:var(--sky);border-radius:12px;padding:22px 24px;margin:56px 0 0}
+.me2 h3{margin:0 0 6px;font-family:Fraunces,serif;font-weight:500;font-size:22px;color:#000}
+.me2 p{margin:4px 0}.me2 a{color:var(--blue2)}
+footer{margin:40px 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:860px){h1{font-size:34px}.ba,.fix,.how{grid-template-columns:1fr}.quotes{grid-template-columns:1fr}.bar{grid-template-columns:130px 1fr 36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="pill">Concept for Albert · new-grad AI track</span><span>by Dhruv Paleja</span></div>
+
+<h1><em id="hc">138</em> of your last 500 App Store reviews are 1–2 stars about one thing: cancelling.</h1>
+<p class="sub">The 4.7 average hides it. I pulled the public review feed (<span id="rng">18 Oct – 3 Dec 2026</span>), tagged every review, and built the radar a PM would check each morning. Then I sketched the Genius flow that answers it.</p>
+
+<div class="ba">
+ <div class="card">
+  <div class="lab r">What the store page shows</div>
+  <div class="store"><div class="icon">a</div><div><div class="big">4.7</div><div class="stars">★★★★★</div><div style="font-size:13px;color:var(--mut)">348,334 ratings · Albert: Budgeting and Banking</div></div></div>
+  <p class="note">All-time average. A wave of angry reviews barely moves it, so nobody on the team sees the alarm.</p>
+ </div>
+ <div class="card">
+  <div class="lab g">What the last 500 reviews say</div>
+  <div class="split" id="split"></div>
+  <div class="legend"><span id="lgn">1–2 stars</span><span id="lgp">4–5 stars</span></div>
+  <div class="bars" id="bars"></div>
+ </div>
+</div>
+
+<h2>Week by week</h2>
+<p class="lead">Red is 1–2 stars, blue is 4–5. Roughly half of every week is negative, so this isn't a one-off spike after a release.</p>
+<div class="weeks" id="weeks"></div><div class="wkl" id="wkl"></div>
+
+<h2>Read them yourself</h2>
+<p class="lead">Every card is a real public review from the US App Store feed. Click a theme above or a chip here to filter.</p>
+<div class="filters" id="chips"></div>
+<div class="quotes" id="quotes"></div>
+
+<h2>The fix, inside Genius</h2>
+<div class="fix">
+ <div class="phone"><div class="bar0"><div class="dot"></div>Genius</div>
+  <div class="chat">
+   <div class="me">cancel my subscription</div>
+   <div class="ge">You're on the <b>$39.99 plan</b>.<div class="row"><span>Next charge</span><span><b>$39.99</b> on Dec 14</span></div><div class="row"><span>Charged so far</span><span>$79.98 (2 months)</span></div><div class="btns"><span class="k">Cancel now</span><span class="o">Switch to $19.99</span><span class="o">Pause 1 month</span></div></div>
+   <div class="me">Cancel now</div>
+   <div class="ge">Done. You won't be charged again. Your Albert Cash and savings stay open, and I emailed you a confirmation.<div class="row"><span>Cancelled</span><span>Dec 6, 9:41 AM</span></div></div>
+  </div></div>
+ <div>
+  <ol class="why">
+   <li><b>One sentence, one tap.</b> "Cancel" in Genius goes straight to the plan, the next charge and a cancel button. The 138 reviewers above all describe hunting for it.</li>
+   <li><b>Show the money first.</b> The next charge and the total so far, before any offer. 32 reviewers say they didn't know they were paying, and 54 asked for a refund.</li>
+   <li><b>Offer, don't block.</b> Downgrade and pause sit next to Cancel, not in front of it. Some people take the cheaper plan, and nobody writes a 1-star review about a flow that worked.</li>
+   <li><b>Watch the radar.</b> If "Hard to cancel" drops week over week, the change worked. The same job flags the next problem (the Genius price email shows up under "Price jump").</li>
+  </ol>
+  <p style="font-size:13px;color:var(--mut)">Mock screen with sample numbers, drawn in Albert's style. Not a real account.</p>
+ </div>
+</div>
+
+<h2>How the radar runs</h2>
+<div class="how">
+ <div><b>1 · Pull</b>A daily job reads Apple's public review feed for app 1057771088 (500 newest).</div>
+ <div><b>2 · Tag</b>Python tags each review by theme. Swapping the regex for a Claude call gives finer labels.</div>
+ <div><b>3 · Store</b>Rows go into Postgres with the app version, so each release gets its own trend line.</div>
+ <div><b>4 · Show</b>React page (this one) plus a Slack ping when a theme jumps week over week.</div>
+</div>
+<p style="font-size:14px;margin-top:12px">Code: <a href="radar.py" style="color:var(--blue2)">radar.py</a> · data: <a href="radar.json" style="color:var(--blue2)">radar.json</a></p>
+
+<div class="me2">
+ <h3>Why I made this</h3>
+ <p>Your HN post asks new grads for a link to something with an LLM in it that real people used. Mine is <a href="https://soulyatri.com">Soul Yatri</a>: a NestJS API with 157 Prisma models, a WhatsApp Business API integration, crons and an MCP server, serving 5,000 astrologers. I built it with coding agents. This page is the second link.</p>
+ <p>Dhruv Paleja · 5 years of shipping in TypeScript, React, Node and Python · remote in India, can join immediately · <a href="https://github.com/dhruvpaleja">github.com/dhruvpaleja</a> · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></p>
+</div>
+
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Albert. Reviews come from Apple's public US customer-review feed; themes are tagged by keyword, so counts are approximate. The phone screen is a mock with sample numbers.</footer>
+</div>
+<script>
+fetch('radar.json').then(r=>r.json()).then(d=>{
+ const R=d.reviews,neg=R.filter(r=>r.stars<=2),pos=R.filter(r=>r.stars>=4),mid=R.length-neg.length-pos.length;
+ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const dates=R.map(r=>r.date).sort(),fd=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ document.getElementById('rng').textContent=fd(dates[0])+' – '+fd(dates[dates.length-1])+' '+dates[dates.length-1].slice(0,4);
+ const cancel=neg.filter(r=>r.themes.includes('Hard to cancel')).length;document.getElementById('hc').textContent=cancel;
+ const pc=n=>Math.round(n*100/R.length);
+ document.getElementById('split').innerHTML=`<div style="width:${pc(neg.length)}%;background:var(--red)">${pc(neg.length)}%</div><div style="width:${pc(mid)}%;background:#c9c9d1"></div><div style="width:${pc(pos.length)}%;background:var(--blue)">${pc(pos.length)}%</div>`;
+ document.getElementById('lgn').textContent=neg.length+' reviews at 1–2 stars';document.getElementById('lgp').textContent=pos.length+' at 4–5 stars';
+ const th={};neg.forEach(r=>r.themes.forEach(t=>th[t]=(th[t]||0)+1));const T=Object.entries(th).sort((a,b)=>b[1]-a[1]);const mx=T[0][1];
+ let cur='Hard to cancel';
+ const bars=document.getElementById('bars');bars.innerHTML=T.map(([k,v])=>`<div class="bar" data-k="${esc(k)}"><span>${esc(k)}</span><div class="t"><i style="width:${v*100/mx}%"></i></div><b>${v}</b></div>`).join('');
+ const W=d.weekly.filter(w=>w[1][0]+w[1][1]>5),wm=Math.max(...W.map(w=>w[1][0]+w[1][1]));
+ document.getElementById('weeks').innerHTML=W.map(w=>`<div class="wk" title="${w[1][0]} negative, ${w[1][1]} positive"><div class="n" style="height:${w[1][0]*160/wm}px"></div><div class="p" style="height:${w[1][1]*160/wm}px"></div></div>`).join('');
+ document.getElementById('wkl').innerHTML=W.map(w=>`<div>${fd(w[0])}</div>`).join('');
+ const chips=document.getElementById('chips'),opts=['All 1–2 star',...T.map(t=>t[0]),'4–5 star'];
+ chips.innerHTML=opts.map(o=>`<button class="chip" data-k="${esc(o)}">${esc(o)}</button>`).join('');
+ function draw(){
+  [...chips.children].forEach(c=>c.classList.toggle('on',c.dataset.k==cur));[...bars.children].forEach(c=>c.classList.toggle('on',c.dataset.k==cur));
+  const L=cur=='4–5 star'?pos.filter(r=>r.text.length>60):cur=='All 1–2 star'?neg:neg.filter(r=>r.themes.includes(cur));
+  document.getElementById('quotes').innerHTML=L.slice(0,60).map(r=>`<div class="q ${r.stars>=4?'pos':''}"><div class="h"><span class="s">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><span>${fd(r.date)} · v${esc(r.ver)}</span></div><b>${esc(r.title)}</b>${esc(r.text.length>260?r.text.slice(0,260)+'…':r.text)}<div class="tg">${r.themes.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
+ }
+ chips.onclick=e=>{if(e.target.dataset.k){cur=e.target.dataset.k;draw()}};bars.onclick=e=>{const b=e.target.closest('.bar');if(b){cur=b.dataset.k;draw();document.getElementById('chips').scrollIntoView({behavior:'smooth'})}};
+ draw();
+});
+</script>
+</body>
+</html>
