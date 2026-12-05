@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DocsDocs: sitemap and schema fix kit (concept)</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#183658;--blue:#3d63a4;--paper:#f2f5fa;--wash:#e6edf7;--muted:#586073;--line:#d7e0ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Satoshi",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:56px 0 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h1{font-size:40px;line-height:1.1;margin:10px 0 14px;font-weight:700}
+h2{font-size:24px;margin:48px 0 10px}
+p.lead{font-size:18px;color:var(--muted);max-width:680px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:180px}
+.stat b{display:block;font-size:30px;color:var(--blue)}
+.stat span{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--wash);font-weight:700}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;position:relative}
+.copy{position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:5px 10px;font:600 12px "Satoshi",sans-serif;cursor:pointer}
+.tag{display:inline-block;background:var(--wash);color:var(--blue);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.card h3{margin:0 0 6px;font-size:17px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Concept for DocsDocs · checked 5 Dec 2026</div>
+<h1>Nine of your nineteen sitemap URLs are temporary redirects</h1>
+<p class="lead">docs-docs.com/sitemap.xml asks Google to index 19 pages. Nine of them answer with a <b>307 Temporary Redirect</b> to a #section on another page. Google drops redirecting URLs from the index, and a 307 tells it the old URL may come back, so it keeps re-crawling them. Below is the full check and a copy-paste fix.</p>
+<div class="stats">
+<div class="stat"><b>9 / 19</b><span>sitemap URLs return 307</span></div>
+<div class="stat"><b>0</b><span>canonical tags on inner pages</span></div>
+<div class="stat"><b>1</b><span>main service page missing from the sitemap</span></div>
+</div>
+</div></header>
+
+<main class="wrap">
+<h2>1. The redirecting sitemap entries</h2>
+<p>Each row was fetched with curl on 5 Dec 2026. All nine point to a #fragment, and crawlers ignore fragments, so these are nine duplicates of three pages.</p>
+<table>
+<tr><th>In sitemap.xml</th><th>Status</th><th>Goes to</th></tr>
+<tr><td>/features/ai-analytics</td><td>307</td><td>/back-office/claims#rcm-analytics</td></tr>
+<tr><td>/services/benefits-verification</td><td>307</td><td>/back-office/insurance#benefits-verification</td></tr>
+<tr><td>/services/pre-authorization</td><td>307</td><td>/back-office/insurance#pre-authorization</td></tr>
+<tr><td>/services/claim-preparation</td><td>307</td><td>/back-office/claims#claim-preparation</td></tr>
+<tr><td>/services/claim-follow-up</td><td>307</td><td>/back-office/claims#claim-follow-up</td></tr>
+<tr><td>/services/denials-appeals</td><td>307</td><td>/back-office/claims#denials-appeals</td></tr>
+<tr><td>/services/payment-reconciliation</td><td>307</td><td>/back-office/claims#payment-reconciliation</td></tr>
+<tr><td>/services/patient-accounts</td><td>307</td><td>/back-office/account-management#patient-accounts</td></tr>
+<tr><td>/services/rcm-analytics</td><td>307</td><td>/back-office/claims#rcm-analytics</td></tr>
+</table>
+<p>Meanwhile <b>/back-office/claims</b> ("Dental billing", the page six of those redirects land on, and a top-nav link) isn't in the sitemap at all.</p>
+
+<h2>2. The fix, in three small changes</h2>
+<div class="card"><span class="tag">Change A</span><h3>Make the old /services/* URLs permanent (308/301)</h3>
+<p>If the old URLs have backlinks, keep them alive, but as permanent redirects so the link value moves to the real page. In Next.js that's <code>permanent: true</code> in <code>redirects()</code>; in a Cloudflare rule it's "301".</p>
+<pre><button class="copy">Copy</button>// next.config.js
+async redirects() {
+  return [
+    { source: '/services/benefits-verification', destination: '/back-office/insurance', permanent: true },
+    { source: '/services/pre-authorization',     destination: '/back-office/insurance', permanent: true },
+    { source: '/services/claim-preparation',     destination: '/back-office/claims',    permanent: true },
+    { source: '/services/claim-follow-up',       destination: '/back-office/claims',    permanent: true },
+    { source: '/services/denials-appeals',       destination: '/back-office/claims',    permanent: true },
+    { source: '/services/payment-reconciliation',destination: '/back-office/claims',    permanent: true },
+    { source: '/services/rcm-analytics',         destination: '/back-office/claims',    permanent: true },
+    { source: '/features/ai-analytics',          destination: '/back-office/claims',    permanent: true },
+    { source: '/services/patient-accounts',      destination: '/back-office/account-management', permanent: true },
+  ];
+}</pre></div>
+
+<div class="card"><span class="tag">Change B</span><h3>A clean sitemap.xml (11 URLs, all 200)</h3>
+<pre><button class="copy">Copy</button>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/&lt;/loc&gt;&lt;lastmod&gt;2026-10-27&lt;/lastmod&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/back-office&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/back-office/insurance&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/back-office/claims&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/back-office/account-management&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/how-we-work&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/careers&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/contact&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/security&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/privacy&lt;/loc&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://docs-docs.com/terms&lt;/loc&gt;&lt;/url&gt;
+&lt;/urlset&gt;</pre></div>
+
+<div class="card"><span class="tag">Change C</span><h3>Canonical + Service schema on each service page</h3>
+<p>Only the homepage carries JSON-LD today (WebSite + Organization). None of the inner pages have a <code>rel=canonical</code>. Example for the dental billing page, built only from text already on it:</p>
+<pre><button class="copy">Copy</button>&lt;link rel="canonical" href="https://docs-docs.com/back-office/claims"&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Dental billing",
+  "serviceType": "Dental revenue cycle management",
+  "url": "https://docs-docs.com/back-office/claims",
+  "description": "Dental claims prepared, submitted, followed up, appealed and posted, with your biller approving what goes out.",
+  "provider": { "@id": "https://docs-docs.com/#organization" },
+  "audience": { "@type": "Audience", "audienceType": "Dental practices and DSOs" },
+  "areaServed": "US"
+}
+&lt;/script&gt;</pre>
+<p>The homepage FAQ (4 questions) can also go out as <code>FAQPage</code> markup, which is what AI answer engines and Google quote when someone asks "does DocsDocs work with Dentrix?".</p></div>
+
+<h2>3. Smaller notes</h2>
+<ul>
+<li><b>No /llms.txt</b> (404). Your robots.txt sets <code>use=reference</code>, so a short llms.txt listing the three services and the HIPAA page gives assistants an accurate summary to cite. Draft ready on request.</li>
+<li>robots.txt has two separate <code>User-agent: *</code> groups. Google merges them, but other crawlers may only read the first. One group is safer.</li>
+<li><code>/security</code> ("Patient data & access", linked in your footer) isn't in the sitemap; it's the page a DSO's compliance lead looks for.</li>
+</ul>
+<p>About an hour of work end to end. Happy to send it as a PR.</p>
+</main>
+
+<footer><div class="wrap">Unsolicited concept by Dhruv Paleja, not affiliated with DocsDocs Technology Inc. Checks were passive: public pages fetched like any browser. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></div></footer>
+<script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.parentElement.innerText.replace(/^Copy\n?/,''));b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)})</script>
+</body>
+</html>
