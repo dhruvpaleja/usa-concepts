@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Springshare homepage, redone (concept by Dhruv Paleja)</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#004e80;--blue:#1f99e1;--sun:#ffc82a;--ink:#222326;--line:#e3e6ec;--soft:#f8f9fb;--sky:#e0f3ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Lato",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+h1,h2,h3{font-family:"Mulish",sans-serif;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* pitch header */
+.pitch{background:var(--soft);border-bottom:1px solid var(--line);padding:38px 0 46px}
+.pitch .k{font:800 13px "Mulish";letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.pitch h1{font-size:44px;line-height:1.08;color:var(--navy);margin:8px 0 10px;max-width:900px}
+.pitch p{font-size:19px;color:#4a4f5a;margin:0 0 24px;max-width:780px}
+.ba{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,78,128,.14);aspect-ratio:1440/900;background:#fff;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--sun);transform:translateX(-50%)}
+.ba .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--sun);transform:translate(-50%,-50%);display:grid;place-items:center;font:900 18px "Mulish";color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ba .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font:800 12px "Mulish";letter-spacing:.06em;text-transform:uppercase}
+.ba .t1{left:14px;background:#222326;color:#fff}.ba .t2{right:14px;background:var(--sun);color:var(--navy)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.changes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.changes div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.changes b{display:block;font:800 15px "Mulish";color:var(--navy);margin-bottom:2px}
+/* rebuilt site */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{height:30px;filter:brightness(0) saturate(100%) invert(20%) sepia(67%) saturate(2150%) hue-rotate(186deg) brightness(92%) contrast(101%)}
+.site-nav nav{display:flex;gap:28px;font:700 15px "Mulish";color:var(--ink)}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font:800 15px "Mulish";padding:13px 22px;border-radius:8px;border:0;cursor:pointer}
+.btn.y{background:var(--sun);color:var(--navy)}
+.btn.o{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:46px 0 60px}
+.hero h2{font-size:54px;line-height:1.04;color:var(--navy)}
+.hero h2 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,200,42,.7) 62%)}
+.hero p{font-size:20px;color:#4a4f5a;margin:18px 0 26px}
+.trust{display:flex;gap:30px;margin-top:30px}
+.trust b{display:block;font:900 30px "Mulish";color:var(--navy)}
+.trust span{font-size:14px;color:#5b6170}
+/* finder */
+.finder{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,78,128,.12);padding:24px}
+.finder h3{font-size:19px;color:var(--navy)}
+.finder p{font-size:14.5px;color:#5b6170;margin:4px 0 14px}
+.finder input{width:100%;font:16px "Lato";padding:14px 16px;border:2px solid var(--line);border-radius:10px;outline:none}
+.finder input:focus{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chips button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font:600 13px "Mulish";color:var(--navy);cursor:pointer}
+.res{margin-top:14px;display:grid;gap:10px;min-height:150px}
+.r{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;animation:in .25s ease}
+.r .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--sky);color:var(--navy);display:grid;place-items:center;font:900 15px "Mulish"}
+.r b{font:800 16px "Mulish";color:var(--navy)}
+.r span{display:block;font-size:14px;color:#5b6170}
+.r.top{border-color:var(--blue);background:#f4fbff}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.prod{background:var(--soft);padding:60px 0;border-top:1px solid var(--line)}
+.prod h2{font-size:34px;color:var(--navy);text-align:center}
+.prod>.wrap>p{text-align:center;color:#5b6170;font-size:18px;margin:8px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card b{font:800 17px "Mulish";color:var(--navy)}
+.card span{display:block;font-size:14.5px;color:#5b6170;margin-top:4px}
+.card i{display:inline-block;font-style:normal;font:800 11px "Mulish";letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.cta{background:var(--navy);color:#fff;padding:56px 0;text-align:center}
+.cta h2{font-size:34px}.cta p{opacity:.85;font-size:18px;margin:10px 0 22px}
+.me{padding:46px 0;border-top:1px solid var(--line)}
+.me h3{color:var(--navy);font-size:22px;margin-bottom:8px}
+.also{font-size:14.5px;color:#5b6170}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:#6b7180;font-size:14px}
+a{color:var(--navy)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid,.changes{grid-template-columns:1fr 1fr}.pitch h1{font-size:32px}.hero h2{font-size:40px}.site-nav nav{display:none}}
+</style>
+</head>
+<body>
+
+<section class="pitch"><div class="wrap">
+<div class="k">Concept for Springshare · by Dhruv Paleja</div>
+<h1>Your homepage hides all 12 products behind a cookie popup and a slideshow</h1>
+<p>A librarian landing on springshare.com sees a consent box over a sliding photo, with faded text underneath. I rebuilt the first screen so they type what their library needs and get the right Springshare tool in one step. Drag the slider.</p>
+<div class="ba" id="ba">
+<img src="before.png" alt="springshare.com today">
+<img class="after" src="after.png" alt="the rebuilt homepage">
+<div class="bar"></div><div class="knob">⇆</div>
+<span class="tag t1">Live site today</span><span class="tag t2">Rebuilt</span>
+<input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+</div>
+<div class="changes">
+<div><b>No slideshow</b>One clear promise instead of 4 rotating photos with low-contrast text.</div>
+<div><b>Ask, don't browse</b>"What does your library need?" finds the right product as you type.</div>
+<div><b>Proof up top</b>7,500 institutions, 103 countries, 250,000 librarians, above the fold.</div>
+<div><b>One main action</b>"Book a demo" plus "Talk to us", not a lone "Request Info".</div>
+</div>
+</div></section>
+
+<!-- ========== the rebuilt homepage (live) ========== -->
+<div id="site">
+<div class="wrap">
+<div class="site-nav">
+<img class="logo" src="https://libapps.s3.amazonaws.com/accounts/62172/images/text_logo_white_200.png" alt="Springshare">
+<nav><span>Products</span><span>Customers</span><span>Training</span><span>Support</span></nav>
+<a class="btn" href="#">Request info</a>
+</div>
+<div class="hero">
+<div>
+<h2>Software that helps libraries <em>thrive</em> in a digital-first world.</h2>
+<p>Guides, chat, events, bookings, forms, analytics and your website: one platform, built by and for librarians.</p>
+<a class="btn y" href="#">Book a demo</a> &nbsp; <a class="btn o" href="#">Talk to us</a>
+<div class="trust"><div><b>7,500</b><span>institutions</span></div><div><b>103</b><span>countries</span></div><div><b>250,000</b><span>librarian users</span></div></div>
+</div>
+<div class="finder">
+<h3>What does your library need?</h3>
+<p>Type it the way you'd say it. We'll point you to the right tool.</p>
+<input id="q" placeholder="e.g. let students book study rooms" autocomplete="off">
+<div class="chips"><button>chat with patrons after hours</button><button>book study rooms</button><button>subject guides for a course</button><button>run patron surveys</button><button>track desk statistics</button></div>
+<div class="res" id="res"></div>
+</div>
+</div>
+</div>
+
+<section class="prod"><div class="wrap">
+<h2>Everything your library runs on</h2>
+<p>Pick one tool or the whole LibApps platform.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>See it with your own library's content</h2>
+<p>A 20-minute walkthrough with a Springy, tailored to your team.</p>
+<a class="btn y" href="#">Book a walkthrough</a>
+</div></section>
+</div>
+
+<section class="me"><div class="wrap">
+<h3>About this concept</h3>
+<p>I'm Dhruv Paleja, a software engineer (5 years, TypeScript/React/Node and Python) who ships AI features: LLM integrations, RAG, agents and MCP servers. I built Soul Yatri's backend (NestJS API, 157 Prisma models, WhatsApp automation, an MCP server). You're hiring an AI/ML developer; the finder above is the simple version of what I'd build next: answers grounded in your help center, inside LibAnswers and on this page. Remote, 6+ hours of US Eastern overlap, can start now.</p>
+<p class="also"><b>Also noticed:</b> the homepage has no structured data, and the cookie notice blocks the hero on first visit.</p>
+</div></section>
+
+<footer><div class="wrap">Unsolicited redesign concept by Dhruv Paleja, not affiliated with Springshare. Product names and descriptions are from springshare.com and ask.springshare.com. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></div></footer>
+
+<script>
+const P=[
+ ["LibGuides","Research guides, CMS and e-reserves","guide guides subject course research class assignment cms e-reserves reserves readings content pages"],
+ ["LibAnswers","Chat, FAQ, chatbot and ticketing (LibChat)","chat question questions ask answer faq chatbot ticket email reference after hours patrons help desk co-op sms"],
+ ["LibCal","Events, appointments, room and equipment booking, maps","book booking room rooms study space event events calendar appointment appointments equipment reserve schedule maps"],
+ ["LibWizard","Forms, surveys and quizzes","form forms survey surveys quiz quizzes feedback poll registration request"],
+ ["LibInsight","Library statistics and analytics","statistics stats data analytics report reports track counts desk usage assessment dashboard"],
+ ["LibStaffer","Staff scheduling and incident tracking","staff shift shifts schedule scheduling roster incident incidents issue tracking employees"],
+ ["LibSites","Drag-and-drop library website builder","website site homepage web page design build drag drop"],
+ ["Patron Portal","A personal dashboard for each patron","portal dashboard patron account personalized my library login"],
+ ["LibConnect Pro","Automated library marketing","marketing newsletter campaign campaigns email outreach promote automation"],
+ ["Patron Point","Marketing automation for public libraries","marketing automation public library engagement email onboarding new members"],
+ ["LibConnect","Customer relationship management for libraries","crm relationship contacts donors community partners outreach"],
+ ["LibApps","Single sign-on and LTI tools that tie it together","sso login authentication lti canvas moodle lms integration platform libauth"]
+];
+const res=document.getElementById('res'),q=document.getElementById('q');
+function score(t){t=t.toLowerCase().split(/[^a-z-]+/).filter(w=>w.length>2);return P.map(p=>{let s=0;const k=(p[0]+' '+p[1]+' '+p[2]).toLowerCase();t.forEach(w=>{if(k.includes(w))s+=2;else if(w.length>4&&k.includes(w.slice(0,5)))s+=1});return[s,p]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3)}
+function show(){const r=score(q.value);res.innerHTML=r.length?r.map((x,i)=>`<div class="r ${i?'':'top'}"><div class="ic">${x[1][0].replace('Lib','').slice(0,2)}</div><div><b>${x[1][0]}${i?'':' · best match'}</b><span>${x[1][1]}</span></div></div>`).join(''):(q.value?'<div class="r"><div><b>Talk to a Springy</b><span>We\'ll find the right fit with you.</span></div></div>':'');}
+q.addEventListener('input',show);
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{q.value=b.textContent;show()});
+q.value='book study rooms';show();
+document.getElementById('grid').innerHTML=P.map(p=>`<div class="card"><i>${p[0].startsWith('Patron')||p[0]=='LibConnect'||p[0]=='LibConnect Pro'?'Engage':p[0]=='LibApps'?'Platform':'Library tool'}</i><br><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+if(location.search.includes("shot")){document.querySelectorAll(".pitch,.me,footer").forEach(e=>e.remove())}
+const ba=document.getElementById('ba'),rng=ba.querySelector('input'),aft=ba.querySelector('.after'),bar=ba.querySelector('.bar'),kn=ba.querySelector('.knob');
+rng.oninput=()=>{const v=rng.value;aft.style.clipPath=`inset(0 0 0 ${v}%)`;bar.style.left=kn.style.left=v+'%'};
+</script>
+</body>
+</html>

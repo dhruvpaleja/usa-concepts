@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>StudyTurtle: Shorts that pull kids into episodes (concept by Dhruv Paleja)</title>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00b971;--blue:#008cbf;--sun:#fcd73c;--mint:#e6f8f1;--ink:#0d3b4f;--muted:#55707c;--line:#d9efe6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Varela Round",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+.top{background:linear-gradient(180deg,var(--mint),#fff);padding:40px 0 30px}
+.k{color:var(--green);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:46px;line-height:1.08;margin:8px 0 12px;max-width:940px}
+h1 b{color:var(--green);font-weight:400}
+.lead{font-size:19px;color:var(--muted);max-width:780px;margin:0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 6px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 18px}
+.stat b{display:block;font-size:28px;font-weight:400;color:var(--blue)}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.bad b{color:#e0533d}
+h2{font-size:32px;font-weight:400;margin:52px 0 6px}
+.sub{color:var(--muted);font-size:17px;margin:0 0 22px}
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ph{position:relative;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#123;box-shadow:0 22px 50px rgba(13,59,79,.25);border:6px solid #111}
+.ph .bg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 9s ease-in-out infinite alternate}
+.ph .ch{position:absolute;bottom:17%;width:56%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:6px solid var(--sun);box-shadow:0 10px 30px rgba(0,0,0,.45);left:50%;transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite}
+.ph .cap{position:absolute;left:8%;right:8%;top:12%;text-align:center;font-size:26px;line-height:1.15;color:#fff;text-shadow:0 3px 0 #000,0 0 14px rgba(0,0,0,.6);animation:pop 3s ease-in-out infinite}
+.ph .cap em{font-style:normal;color:var(--sun)}
+.ph .end{position:absolute;left:7%;right:7%;bottom:5%;background:var(--sun);color:var(--ink);border-radius:14px;padding:8px 10px;text-align:center;font-size:14px}
+.ph .time{position:absolute;top:10px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:8px;padding:2px 7px}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.22) translateX(-4%)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-10px)}}
+@keyframes pop{0%,100%{transform:scale(1)}8%{transform:scale(1.08)}16%{transform:scale(1)}}
+.beat{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.beat b{color:var(--ink);font-weight:400;display:block;font-size:17px;margin-bottom:2px}
+/* before after */
+.ba{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line);aspect-ratio:1440/900;user-select:none;box-shadow:0 18px 44px rgba(13,59,79,.12)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--sun);transform:translateX(-50%)}
+.ba .knob{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:var(--sun);transform:translate(-50%,-50%);display:grid;place-items:center;font-size:20px}
+.ba .tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:13px}
+.ba .t1{left:14px;background:var(--ink);color:#fff}.ba .t2{right:14px;background:var(--sun)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* rebuilt hero */
+#site{border:2px solid var(--line);border-radius:22px;overflow:hidden;margin-top:26px}
+.snav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#fff}
+.snav img{height:46px}
+.snav nav{display:flex;gap:24px;font-size:16px}
+.shero{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;padding:34px 28px 40px;background:linear-gradient(180deg,var(--mint),#fff)}
+.shero h3{font-size:46px;line-height:1.05;margin:6px 0 12px;font-weight:400}
+.shero p{font-size:18px;color:var(--muted);margin:0 0 20px}
+.pill{display:inline-block;background:var(--sun);border-radius:999px;padding:5px 12px;font-size:14px}
+.cta{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:14px;padding:14px 22px;font-size:18px}
+.cta2{color:var(--blue);margin-left:14px;font-size:16px}
+.trailer{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(13,59,79,.2)}
+.trailer img{width:100%;display:block}
+.trailer .play{position:absolute;inset:0;display:grid;place-items:center}
+.trailer .play span{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:30px;color:var(--green)}
+.trailer .lbl{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;border-radius:10px;padding:6px 10px;font-size:14px}
+.proof{display:flex;gap:26px;margin-top:22px}
+.proof b{display:block;font-size:26px;font-weight:400;color:var(--blue)}
+.proof span{font-size:13px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.note b{display:block;font-size:18px;font-weight:400;color:var(--green);margin-bottom:4px}
+.me{margin-top:50px;padding:26px;border-radius:20px;background:var(--mint)}
+footer{margin-top:40px;border-top:2px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+a{color:var(--blue)}
+@media(max-width:900px){.phones{grid-template-columns:1fr}.shero,.notes{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<section class="top"><div class="wrap">
+<div class="k">For the StudyTurtle team · Director/Writer role</div>
+<h1>193,000 subscribers, but your last 14 Shorts averaged <b>about 370 views</b>.</h1>
+<p class="lead">Seven of those 14 are cut from the same tsunami episode, and "Why Fevers Heat Up Your Body!" has 119 views after 9 days. The fix is Shorts built as trailers: one big moment, a question, and a reason to watch the full episode. Here are three, storyboarded from the fever episode.</p>
+<div class="stats">
+<div class="stat"><b>193K</b><span>subscribers</span></div>
+<div class="stat bad"><b>~370</b><span>avg views, last 14 Shorts</span></div>
+<div class="stat bad"><b>119</b><span>views, fever episode, day 9</span></div>
+<div class="stat"><b>2:56</b><span>before the science starts</span></div>
+</div>
+</div></section>
+
+<main class="wrap">
+<h2>Three Shorts from "Why Fevers Heat Up Your Body!"</h2>
+<p class="sub">Each one is a moment that already exists in the episode, recut vertical, with the hook in the first second and an end card that sends kids to the full adventure.</p>
+<div class="phones">
+<div>
+<div class="ph"><div class="bg" style="background-image:url(https://i.ytimg.com/vi/aVpDz5WFGeA/hqdefault.jpg)"></div><span class="time">0:24</span>
+<div class="cap">Tank has a <em>sword</em>.<br>He's inside his sister's nose.</div>
+<img class="ch" src="https://www.studyturtle.com/characters/tank.png" alt="Tank">
+<div class="end">Watch Luna's fever break → full episode</div></div>
+<div class="beat"><b>"Fighting germs with micro-swords"</b>From 6:36. Open on the swing, freeze, caption, then the macrophage swallowing the germ at 7:18.</div>
+</div>
+<div>
+<div class="ph"><div class="bg" style="background-image:url(https://i.ytimg.com/vi/aVpDz5WFGeA/hqdefault.jpg);filter:hue-rotate(-25deg) saturate(1.2)"></div><span class="time">0:30</span>
+<div class="cap">Why does your body <em>turn up the heat</em> when you're sick?</div>
+<img class="ch" src="https://www.studyturtle.com/characters/luna.png" alt="Luna">
+<div class="end">Luna asks "why?" 100 times a day. Find out →</div></div>
+<div class="beat"><b>"The thermostat reset"</b>From 10:56. The hypothalamus as a thermostat: one clear idea, ends on the question, not the answer.</div>
+</div>
+<div>
+<div class="ph"><div class="bg" style="background-image:url(https://i.ytimg.com/vi/aVpDz5WFGeA/hqdefault.jpg);filter:saturate(1.4) brightness(1.05)"></div><span class="time">0:18</span>
+<div class="cap">Toby ate the <em>spiciest chip</em> in the world.<br>Now watch his body.</div>
+<img class="ch" src="https://www.studyturtle.com/characters/toby.png" alt="Toby">
+<div class="end">What happens next? Full episode →</div></div>
+<div class="beat"><b>"Toby's spicy chip experiment"</b>From 0:04. The funniest beat in the episode is buried in the car ride; it's the perfect cold open.</div>
+</div>
+</div>
+
+<h2>And the episode itself</h2>
+<p class="sub">You asked applicants how they'd make it better. Going by your own chapter list:</p>
+<div class="notes">
+<div class="note"><b>Open inside Luna's body</b>The lab and the shrink happen at 2:56 and 3:39. Ages 3-9 decide in the first 10 seconds. Cold open on the micro-sword fight, then flash back to the car.</div>
+<div class="note"><b>Trim the living room</b>"Inside the Living Room" runs 1:21 to 2:56. Cut it to about 30 seconds and the episode lands near 12 minutes with the same science.</div>
+<div class="note"><b>Name the episode after the moment</b>"Tank Fights Germs Inside Luna's Body!" beats "Why Fevers Heat Up Your Body!" for a kid scrolling, and still searches for fever.</div>
+<div class="note"><b>Make the end a cliffhanger</b>End on Gramps' riddle for next week instead of "Photo Time Outside", and pin it as a community post.</div>
+</div>
+
+<h2>Your homepage, with the movie up front</h2>
+<p class="sub">The premiere pass is your best signup hook, but it's the third button. Drag to compare.</p>
+<div class="ba" id="ba">
+<img src="before.png" alt="studyturtle.com today"><img class="after" src="after.png" alt="rebuilt">
+<div class="bar"></div><div class="knob">⇆</div><span class="tag t1">Live site</span><span class="tag t2">Rebuilt</span>
+<input type="range" min="0" max="100" value="50" aria-label="compare">
+</div>
+
+<div id="site">
+<div class="snav"><img src="https://www.studyturtle.com/lovable-uploads/6d44122b-caeb-4ffa-804b-4de1297a16d7.png" alt="StudyTurtle"><nav><span>The Show</span><span>Activity Books</span><span>Learn</span><span>Partners</span></nav></div>
+<div class="shero">
+<div>
+<span class="pill">🎬 New: The Boy Who Chased Mars</span>
+<h3>One small turtle. One giant dream.</h3>
+<p>The Turtle family is heading to the big screen. Grab a free premiere pass and be first to watch, plus new episodes and activity books.</p>
+<a class="cta" href="#">Get my free premiere pass</a><a class="cta2" href="#">Watch the trailer</a>
+<div class="proof"><div><b>193K</b><span>subscribers</span></div><div><b>Free</b><span>premiere pass</span></div><div><b>Ages 3-9</b><span>made for co-viewing</span></div></div>
+</div>
+<div class="trailer"><img src="https://www.studyturtle.com/movies/movie-keyart.png" alt="The Boy Who Chased Mars trailer"><div class="play"><span>▶</span></div><div class="lbl">Trailer · The Boy Who Chased Mars</div></div>
+</div>
+</div>
+
+<h2 style="font-size:24px">Also noticed</h2>
+<p class="sub">The six homepage testimonials praise "math modules", a "QR code review system", Spanish audio stories and "spaced repetition", none of which StudyTurtle sells, so parents may read them as filler. Swapping in real YouTube comments would be safer. And the footer's Facebook icon links to Instagram.</p>
+
+<div class="me"><b style="font-size:20px;font-weight:400">Who made this</b><br>Dhruv Paleja. I've edited short-form video for 2 years (Premiere Pro, DaVinci Resolve, CapCut, Google Flow, Higgsfield) and I write and storyboard with AI tools every day. I'm also a software engineer (5 years), so I can build the automation side of your pipeline too. Remote, happy to work 3+ hours of PST overlap, can start now.</div>
+</main>
+<footer><div class="wrap">Unsolicited concept by Dhruv Paleja, not affiliated with StudyTurtle. Characters, thumbnails and logo belong to StudyTurtle and are shown only to pitch this idea. View counts read from youtube.com/@studyturtlehq on 5 Dec 2026. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></div></footer>
+<script>
+if(location.search.includes('shot')){const st=document.getElementById('site');st.style.cssText='border:0;border-radius:0;margin:0';st.querySelector('.shero').style.minHeight='822px';document.body.replaceChildren(st)}
+const ba=document.getElementById('ba'),r=ba.querySelector('input'),a=ba.querySelector('.after'),bar=ba.querySelector('.bar'),k=ba.querySelector('.knob');
+r.oninput=()=>{a.style.clipPath=`inset(0 0 0 ${r.value}%)`;bar.style.left=k.style.left=r.value+'%'};
+</script>
+</body>
+</html>
