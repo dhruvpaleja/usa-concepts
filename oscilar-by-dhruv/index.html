@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Risk-hiring intent radar: an Oscilar concept by Dhruv Paleja</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--mut:#51504f;--mut2:#7a7876;--line:#e3e2e0;--bg2:#efefee;--blue:#0099ff;--red:#f0544f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Geist,Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:"Geist Mono",monospace}
+header{padding:46px 0 30px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f6f6f5,#fff)}
+.k{font:500 12.5px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:54px;line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:14px 0 14px;max-width:1000px}
+h1 b{color:var(--blue);font-weight:600}
+.lead{font-size:18.5px;color:var(--mut);max-width:800px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.kpi{background:#fff;padding:16px 18px}
+.kpi b{display:block;font:500 30px/1.1 "Geist Mono",monospace;letter-spacing:-.02em}
+.kpi span{font-size:13.5px;color:var(--mut2)}
+section{margin-top:40px}
+h2{font-size:28px;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:500 13.5px Geist;cursor:pointer;color:var(--mut)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc{display:grid;grid-template-columns:44px 1.3fr 2fr 110px 24px;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);cursor:pointer;background:#fff}
+.acc:first-child{border-top:0}
+.acc:hover{background:#fafaf9}
+.rank{font:500 14px "Geist Mono";color:var(--mut2)}
+.nm{font-weight:600;font-size:16.5px}
+.nm small{display:block;font-weight:400;color:var(--mut2);font-size:12.5px}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cat{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--bg2);color:var(--mut)}
+.cat.f{background:#fde8e7;color:#b8322e}.cat.a{background:#e3f3ff;color:#0068b0}.cat.c{background:#f1ecff;color:#5b3fb8}
+.score{text-align:right}
+.score b{font:500 20px "Geist Mono"}
+.score i{display:block;height:4px;background:var(--bg2);border-radius:2px;margin-top:4px;overflow:hidden}
+.score i s{display:block;height:100%;background:var(--blue)}
+.arr{color:var(--mut2);transition:transform .2s}
+.acc.open .arr{transform:rotate(90deg)}
+.det{display:none;padding:4px 18px 18px 76px;background:#fafaf9;border-top:1px dashed var(--line)}
+.det.on{display:block}
+.play{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.play b{color:var(--blue)}
+.roles{columns:2;column-gap:24px;font-size:13.5px}
+.roles a{display:block;break-inside:avoid;color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px solid var(--line)}
+.roles a:hover{color:var(--blue)}
+.roles a em{font-style:normal;color:var(--mut2);font-size:12px}
+.roles a .eng{font:500 10.5px "Geist Mono";color:var(--blue);margin-left:6px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.flow div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.flow b{display:block;font-weight:600;margin-bottom:4px}
+.flow p{margin:0;color:var(--mut);font-size:14px}
+.flow .n{font:500 12px "Geist Mono";color:var(--blue)}
+pre{background:#141414;color:#e8e8e6;border-radius:14px;padding:16px;font:12.5px/1.6 "Geist Mono";overflow:auto}
+.me{background:var(--bg2);border-radius:16px;padding:20px 22px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 40px;color:var(--mut2);font-size:13px}
+a{color:var(--blue)}
+@media(max-width:860px){h1{font-size:34px}.kpis,.flow{grid-template-columns:1fr 1fr}.acc{grid-template-columns:30px 1fr 70px 16px}.acc .cats{display:none}.det{padding-left:18px}.roles{columns:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="k">For Oscilar Growth · Founding Growth Engineer</div>
+<h1><b id="h-acc">50</b> fintechs have <b id="h-roles">548</b> fraud, AML, credit-risk and compliance roles open right now.</h1>
+<p class="lead">A company hiring 31 fraud and dispute people is telling you its fraud stack isn't keeping up. I read the public job boards of 148 fintechs, sorted every risk role and ranked the accounts. Here's who your BDRs should call this week, and which Oscilar product to lead with.</p>
+<div class="kpis">
+<div class="kpi"><b id="k1">50</b><span>accounts with open risk roles</span></div>
+<div class="kpi"><b id="k2">111</b><span>fraud and dispute roles</span></div>
+<div class="kpi"><b id="k3">85</b><span>AML / KYC roles</span></div>
+<div class="kpi"><b id="k4">138</b><span>engineers and data scientists building risk tools in-house</span></div>
+</div>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Who to call this week</h2>
+<p class="sub">Score = fraud and AML roles ×3, credit and risk ×2, compliance ×1, plus 2 for every in-house risk engineer (a build-vs-buy moment). Click an account to see its roles and the play.</p>
+<div class="filters" id="filters"></div>
+<div class="list" id="list"></div>
+</section>
+
+<section>
+<h2>How it runs as Oscilar's growth infrastructure</h2>
+<p class="sub">This page is a snapshot. As a daily pipeline it becomes a signal feed for BDRs.</p>
+<div class="flow">
+<div><span class="n">01 · ingest</span><b>Public job boards</b><p>Greenhouse, Ashby and Lever APIs for every account in Salesforce, plus Workday and LinkedIn for banks. Diff against yesterday.</p></div>
+<div><span class="n">02 · classify</span><b>Role → pain</b><p>Rules first, then an LLM pass for odd titles: fraud, AML/KYC, credit, compliance, in-house build.</p></div>
+<div><span class="n">03 · score</span><b>Propensity</b><p>Weight by role type, seniority and velocity (5 new fraud roles this month beats 5 old ones), joined with intent and firmographics.</p></div>
+<div><span class="n">04 · act</span><b>Salesforce + Slack</b><p>Write the score and "why now" to the account, route to the owner, and draft a first line: "Saw you're hiring a Head of Fraud Ops…"</p></div>
+</div>
+<pre>KW = r"fraud|chargeback|dispute|aml|anti-money|kyc|kyb|bsa|sanction|credit|underwrit|risk|compliance"
+for account in salesforce.accounts(segment="fintech"):
+    jobs = greenhouse(account) or ashby(account) or lever(account)
+    risk = [j for j in jobs if re.search(KW, j.title, re.I) and not is_sales(j)]
+    account.update(risk_hiring_score=score(risk), why_now=summarize(risk))</pre>
+</section>
+
+<section class="me">
+<b style="font-size:18px">Who built this</b><br>
+Dhruv Paleja. I've been a software engineer for 5 years and I'm also strong in SEO and paid ads, so growth systems are where those two meet for me. For Soul Yatri I built the backend with coding agents: a NestJS API with 157 Prisma models, cron pipelines, the WhatsApp Business API and an MCP server. The radar behind this page is under 100 lines of Python. I work remote from Mumbai and can start now. <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://github.com/dhruvpaleja">github.com/dhruvpaleja</a>
+</section>
+</main>
+<footer><div class="wrap">Unsolicited concept by Dhruv Paleja, not affiliated with Oscilar. Data: public Greenhouse, Ashby and Lever job-board APIs for 148 fintechs, read 5 Dec 2026. Sales roles and risk vendors (Oscilar's competitors) are excluded. Product suggestions are my reading of oscilar.com, not Oscilar's.</div></footer>
+<script>
+const PLAY={'Fraud & disputes':'Lead with <b>Oscilar fraud prevention</b>: real-time transaction and account-takeover decisioning, so fewer cases reach the team they\'re hiring.','AML / KYC':'Lead with <b>Oscilar AML and onboarding</b>: transaction monitoring and KYC/KYB decisioning, plus AI agents that do first-pass alert review.','Credit & underwriting':'Lead with <b>Oscilar credit decisioning</b>: underwriting models and policy changes shipped without an engineering sprint.','Risk':'Lead with <b>the unified risk platform</b>: one decision layer for fraud, credit and compliance instead of point tools.','Compliance':'Lead with <b>Oscilar AI agents</b> for compliance case work and audit-ready decision logs.'};
+const CC={'Fraud & disputes':'f','AML / KYC':'a','Credit & underwriting':'c'};
+let A=[],F='All';
+fetch('accounts.json').then(r=>r.json()).then(d=>{A=d;const max=d[0].s;
+ const n=k=>d.reduce((s,a)=>s+(a.cats[k]||0),0);
+ document.getElementById('k1').textContent=d.length;document.getElementById('h-acc').textContent=d.length;
+ const roles=d.reduce((s,a)=>s+a.roles.length,0);document.getElementById('h-roles').textContent=roles;
+ document.getElementById('k2').textContent=n('Fraud & disputes');document.getElementById('k3').textContent=n('AML / KYC');
+ document.getElementById('k4').textContent=d.reduce((s,a)=>s+a.roles.filter(r=>r.e).length,0);
+ ['All','Fraud & disputes','AML / KYC','Credit & underwriting','Risk','Compliance'].forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;b.onclick=()=>{F=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render(max)};document.getElementById('filters').appendChild(b)});
+ render(max)});
+function render(max){const L=document.getElementById('list');L.innerHTML='';
+ A.filter(a=>F==='All'||a.cats[F]).sort((x,y)=>F==='All'?y.s-x.s:(y.cats[F]||0)-(x.cats[F]||0)).forEach((a,i)=>{
+  const top=Object.entries(a.cats).sort((x,y)=>y[1]-x[1]);const lead=top[0][0];
+  const eng=a.roles.filter(r=>r.e).length;
+  const row=document.createElement('div');row.className='acc';
+  row.innerHTML=`<span class="rank">${String(i+1).padStart(2,'0')}</span><div class="nm">${a.n}<small>${a.roles.length} risk roles of ${a.tot} open${eng?` · ${eng} in-house risk engineers`:''}</small></div><div class="cats">${top.map(([k,v])=>`<span class="cat ${CC[k]||''}">${k} ${v}</span>`).join('')}</div><div class="score"><b>${a.s}</b><i><s style="width:${Math.round(a.s/max*100)}%"></s></i></div><span class="arr">›</span>`;
+  const det=document.createElement('div');det.className='det';
+  const why=`${a.n} has ${top.map(([k,v])=>v+' '+k.toLowerCase()).slice(0,2).join(' and ')} roles open${eng?`, and ${eng} of them are engineers or data scientists, so they're building risk tooling in-house right now`:''}.`;
+  det.innerHTML=`<div class="play"><b>Why now:</b> ${why}<br>${PLAY[lead]}</div><div class="roles">${a.roles.slice(0,40).map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}${r.e?'<span class="eng">ENG</span>':''} <em>${esc(r.l)}</em></a>`).join('')}</div>`;
+  row.onclick=()=>{det.classList.toggle('on');row.classList.toggle('open')};
+  L.appendChild(row);L.appendChild(det)})}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+</script>
+</body>
+</html>
