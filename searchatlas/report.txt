@@ -1,0 +1,22 @@
+# publish_qa.py --links, run 5 Dec 2026 against the 6 newest posts in linkgraph.com/sitemap.xml
+PASS https://www.linkgraph.com/blog/fermi-paradox-detectability-equilibrium-civilizations/  (1948 words)
+  WARN image alt: 11/13 images without alt
+BLOCK https://www.linkgraph.com/blog/seo-for-react-applications/  (7637 words)
+  WARN title: 82 chars (aim 30-65): SEO for React Applications: Complete Guide to Indexability, Performanc | LinkGraph
+  WARN meta description: 165 chars (aim 70-160)
+  WARN image alt: 12/18 images without alt
+  WARN em dash density: 64 em dashes in 7637 words
+  FAIL broken links: 1: 404 http://linter.structured-data.org/
+PASS https://www.linkgraph.com/blog/seo-for-pdfs/  (1455 words)
+  WARN image alt: 11/14 images without alt
+PASS https://www.linkgraph.com/blog/yelp-seo/  (3555 words)
+  WARN image alt: 13/21 images without alt
+BLOCK https://www.linkgraph.com/blog/microsoft-iis-seo-toolkit-available-for-download/  (3639 words)
+  WARN title: 66 chars (aim 30-65): Microsoft IIS SEO Toolkit: Retirement and Legacy Guide | LinkGraph
+  WARN image alt: 12/20 images without alt
+  FAIL AI-sounding phrases: "a testament to" x1, "seamlessly" x1, "embark on" x1, "furthermore," x1, "moreover," x1
+PASS https://www.linkgraph.com/blog/search-atlas-review/  (21054 words)
+  WARN title: 74 chars (aim 30-65): Search Atlas Review (2026): Features, Pricing, and Pros & Cons | LinkGraph
+  WARN heading order: skipped levels: H2->H4
+  WARN image alt: 11/13 images without alt
+  WARN AI-sounding phrases: "seamlessly" x1

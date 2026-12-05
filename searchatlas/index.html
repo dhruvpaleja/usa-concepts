@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>publish_qa: a pre-publish QA gate for LinkGraph content (concept)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#170529;--purple:#936bda;--deep:#5f12ac;--muted:#7e7a9b;--soft:#f2f1f6;--line:#e4e1ee;--mint:#00ffd4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+header{padding:60px 0 36px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft),#fff)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+h1{font-size:40px;line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:24px;margin:46px 0 10px;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--muted);max-width:700px}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{background:var(--purple);color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--line)}
+pre{background:#170529;color:#ede8fa;border-radius:12px;padding:18px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre .b{color:#ff8fa3}.g{color:var(--mint)}.w{color:#ffd479}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.fail{background:#ffe3e8;color:#b0103a}.warn{background:#fff3d6;color:#8a5a00}.ok{background:#dcfff8;color:#00695a}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+a{color:var(--deep)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--soft);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">For the SEO Automation Engineer role · LinkGraph / Search Atlas</div>
+<h1>A QA gate that stops a bad post before it reaches a client site</h1>
+<p class="lead">Your posting asks for "QA layers that catch bad or obviously AI sounding content before it reaches a client site, not after." I wrote a first version, ran it on the six newest posts in linkgraph.com's sitemap, and it found things a human editor missed.</p>
+<div class="btns"><a class="btn" href="publish_qa.py">publish_qa.py (one file, stdlib only)</a><a class="btn ghost" href="report.txt">Raw report</a></div>
+</div></header>
+
+<main class="wrap">
+<h2>What it caught on linkgraph.com (5 Dec 2026)</h2>
+<div class="grid">
+<div class="card"><span class="pill fail">FAIL · broken link</span><h3>SEO for React Applications</h3><p>Links to <code>linter.structured-data.org</code>, which returns 404. It's in a guide about structured data, so readers who click it hit a dead tool.</p></div>
+<div class="card"><span class="pill fail">FAIL · AI phrasing</span><h3>Microsoft IIS SEO Toolkit guide</h3><p>Five stock phrases in one post: "a testament to", "seamlessly", "embark on", "furthermore,", "moreover,". The kind of thing a client reads as machine-written.</p></div>
+<div class="card"><span class="pill warn">WARN · template</span><h3>Related-post thumbnails have no alt</h3><p>On every post checked, 11+ images in the related-posts block ship without alt text. One template change fixes all 193 blog URLs.</p></div>
+<div class="card"><span class="pill warn">WARN · titles</span><h3>3 of 6 titles run long</h3><p>React guide (82 chars, cut off mid-word: "Performanc | LinkGraph"), Search Atlas Review (74), IIS guide (66). Google trims at about 60.</p></div>
+</div>
+
+<h2>And one on the job post itself</h2>
+<p>The SEO Automation Engineer posting links "LinkGraph" to <code>http://linkgrapgh.com</code> (g and h swapped). That domain doesn't resolve and looks unregistered, so anyone could buy it and catch candidates clicking through from your careers page. Worth changing to linkgraph.com.</p>
+
+<h2>Sample run</h2>
+<pre>$ python publish_qa.py --links https://www.linkgraph.com/blog/seo-for-react-applications/
+<span class="b">BLOCK</span> https://www.linkgraph.com/blog/seo-for-react-applications/  (7637 words)
+  <span class="w">WARN</span> title: 82 chars (aim 30-65): SEO for React Applications: Complete Guide to Indexability, Performanc | LinkGraph
+  <span class="w">WARN</span> meta description: 165 chars (aim 70-160)
+  <span class="w">WARN</span> image alt: 12/18 images without alt
+  <span class="w">WARN</span> em dash density: 64 em dashes in 7637 words
+  <span class="b">FAIL</span> broken links: 1: 404 http://linter.structured-data.org/
+$ echo $?
+1   <span class="g"># non-zero exit, so the publish step never runs</span></pre>
+
+<h2>What it checks</h2>
+<table>
+<tr><th>Check</th><th>Blocks publish when</th></tr>
+<tr><td>Title, meta description</td><td>missing (warns outside 30-65 / 70-160 chars)</td></tr>
+<tr><td>H1 and heading order</td><td>zero or several H1s (warns on skipped levels)</td></tr>
+<tr><td>Canonical, robots</td><td>no canonical, or the page is noindex on a live site</td></tr>
+<tr><td>JSON-LD</td><td>a schema block that doesn't parse</td></tr>
+<tr><td>AI-sounding copy</td><td>4+ stock phrases (list is short on purpose, so editors trust it)</td></tr>
+<tr><td>Links (<code>--links</code>)</td><td>any 4xx/5xx/DNS failure, retried with GET and a browser UA first to avoid false alarms</td></tr>
+</table>
+<p>Drop it in front of the WordPress/Webflow/Shopify publish call as a step that runs against the staging URL. <code>--json</code> output feeds a Slack alert or a dashboard. Next steps I'd add: a model-swap eval (run the old and new model on the same 50 briefs and diff the QA scores before switching), and per-client rule files.</p>
+
+<h2>About me</h2>
+<p>Dhruv Paleja, Mumbai. 5 years building software, 2 years of SEO. I build with Claude Code every day: Soul Yatri's NestJS API (157 Prisma models, WhatsApp Business API, crons, an MCP server) was built that way. Can work through 11:00 a.m. PT and start immediately.</p>
+</main>
+
+<footer><div class="wrap">Unsolicited concept by Dhruv Paleja, not affiliated with Search Atlas or LinkGraph. All checks used public pages, fetched like a normal visitor. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://github.com/dhruvpaleja">github.com/dhruvpaleja</a></div></footer>
+</body>
+</html>
